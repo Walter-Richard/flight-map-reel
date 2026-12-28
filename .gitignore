@@ -1,0 +1,15 @@
+node_modules/
+.DS_Store
+.env*
+output/
+*.mp4
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.mov
+*.csv
+*.html
+*.zip
+trip*.json
+crop*.json

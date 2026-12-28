@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flight Map Reel"
+  short_description: "Turn an itinerary into a 3D globe travel video"
+  default_prompt: "Use $flight-map-reel to turn my itinerary into a vertical travel reel with a 3D jet, city labels, and a mileage counter."

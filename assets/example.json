@@ -1,0 +1,29 @@
+{
+  "title": "My year in flights",
+  "places": {
+    "LIS": {"name":"Lisbon","lat":38.77,"lon":-9.13,"country":"Portugal","code":"PT"},
+    "CDG": {"name":"Paris","lat":49.01,"lon":2.55,"country":"France","code":"FR"},
+    "AMS": {"name":"Amsterdam","lat":52.31,"lon":4.76,"country":"Netherlands","code":"NL"},
+    "BRU": {"name":"Brussels","lat":50.90,"lon":4.48,"country":"Belgium","code":"BE"},
+    "FCO": {"name":"Rome","lat":41.8,"lon":12.25,"country":"Italy","code":"IT"},
+    "GVA": {"name":"Geneva","lat":46.24,"lon":6.11,"country":"Switzerland","code":"CH"},
+    "CHA": {"name":"Chamonix","lat":45.92,"lon":6.87,"country":"France","code":"FR"},
+    "ZER": {"name":"Zermatt","lat":46.02,"lon":7.75,"country":"Switzerland","code":"CH"},
+    "YUL": {"name":"Montréal","lat":45.47,"lon":-73.74,"country":"Canada","code":"CA"}
+  },
+  "legs": [
+    {"from":"LIS","to":"CDG","date":"Jan 3"},
+    {"from":"CDG","to":"AMS"},
+    {"from":"AMS","to":"BRU","mode":"bmw","via":[[51.92,4.48],[51.22,4.41]]},
+    {"from":"BRU","to":"FCO"},
+    {"from":"FCO","to":"GVA"},
+    {"from":"GVA","to":"CHA","mode":"car","via":[[46.17,6.31],[46.06,6.57],[45.91,6.69]]},
+    {"from":"CHA","to":"ZER","mode":"hike","via":[[46.03,6.93],[46.03,7.12],[46.09,7.26],[46.02,7.47],[46.10,7.62],[46.11,7.71]],"label":"Haute Route"},
+    {"from":"ZER","to":"GVA","mode":"car","via":[[46.29,7.88],[46.23,7.35],[46.10,7.07],[46.42,6.91],[46.54,6.63]]},
+    {"from":"GVA","to":"CDG"},
+    {"from":"CDG","to":"LIS"},
+    {"from":"LIS","to":"YUL"},
+    {"from":"YUL","to":"CDG"},
+    {"from":"CDG","to":"LIS"}
+  ]
+}
