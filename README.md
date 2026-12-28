@@ -8,13 +8,11 @@ Turn your travel history into a vertical video. A little jet hops between cities
 
 ## Make your own with Codex
 
-Download the skill ZIP above. Give it to Codex with this prompt.
+Install the [skill ZIP](https://github.com/Walter-Richard/flight-map-reel/releases/latest/download/flight-map-reel.zip) in Codex and connect your email or calendar. Select **Flight Map Reel** and say **“Let’s go.”** Or paste this in a new chat.
 
-> Install the attached flight-map-reel skill in my personal Codex skills folder. Check for Node.js, npm, Chrome and FFmpeg. Tell me if anything is missing.
+> $flight-map-reel Let’s go!
 
-Open a new chat in a writable folder. Paste the trip in order or attach a flight log. Here is a prompt you can adapt.
-
-> Use $flight-map-reel to make my year in flights. I flew Lisbon → Paris → Amsterdam, drove to Brussels in a white BMW, then flew Brussels → Rome → Paris → Lisbon. Keep the city names beside each stop. Make a full-quality MP4 and a smaller copy for texting.
+Your agent searches connected email and calendars for the past 12 months of travel, checks for changes and cancellations, removes duplicates, and makes both videos. If access is missing or a connection can’t be resolved, it asks for what it needs. You can also supply a flight log or specify a different year. The command-line renderer works from your local JSON and has no inbox access.
 
 For music, attach your own audio file and specify the start time. The example is silent. Rendering happens on the computer running Codex. You need Node.js 22+, npm, a WebGL 2 browser based on Chromium, and FFmpeg with ffprobe and libx264.
 
