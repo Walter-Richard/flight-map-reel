@@ -289,7 +289,7 @@ function posture(forward,normal){
 const cues=[{at:2.48,arrival:intro,id:flights[0].a,index:0}]
 for(const leg of flights){
  const lead=leg.hike?leg.beats*60/tempo*.85:Math.min(leg.beats*60/tempo*.46,leg.bmw?.245:leg.road?.34:.415)
- cues.push({at:leg.end-lead*tempo/60,arrival:leg.end,id:leg.b,road:leg.road,trek:leg.hike,custom:leg.label,index:leg.i+1})
+ cues.push({at:leg.end-lead*tempo/60,arrival:leg.end,id:leg.b,road:leg.road,trek:leg.hike,transport:leg.transport,custom:leg.label,index:leg.i+1})
 }
 function names(c,opacity,beat){
  const n=cues.findLastIndex(q=>q.at<=beat)
@@ -303,7 +303,7 @@ function names(c,opacity,beat){
  const country=cities[id][3]
  const hits=arrivals(id,q.index)
  const count=featured.includes(id)&&hits&&!q.road
- const mode=q.trek?country+'  ·  Hike':q.road?country+'  ·  By car':count?hits+(hits===1?' arrival':' arrivals'):country
+ const mode=q.trek?country+'  ·  Hike':q.road?country+'  ·  '+(q.transport||'By car'):count?hits+(hits===1?' arrival':' arrivals'):country
  const alpha=smooth((beat-q.at)/.18)*smooth((next-beat)/.16)*smooth((Math.min(x,W-x)+115)/150)
  ctx.save()
  ctx.globalAlpha=alpha
@@ -337,7 +337,7 @@ function fly(c,u,b,wide){
  const l=c.leg,n=c.normal(u).applyQuaternion(earth.quaternion)
  const show=smooth((earth.scale.x-4000)/4100)
  relief(show)
- if(l.hike){
+ if(l.hike||l.mode==='transfer'){
   bmw.visible=car.visible=jet.visible=shadow.visible=false
   return
  }

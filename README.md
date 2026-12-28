@@ -2,21 +2,27 @@
 
 Turn your travel history into a vertical video. A little jet hops between cities on a 3D globe. Each flight leaves a blue arc, repeat visits get a counter, and the camera pulls back to show your year in one shot.
 
-**[Download the Codex skill](https://github.com/Walter-Richard/flight-map-reel/releases/latest/download/flight-map-reel.zip)**  ·  [Watch the 16-second demo](https://github.com/Walter-Richard/flight-map-reel/releases/latest/download/Flight-Map-Demo.mp4)  ·  [See the example trip](assets/example.json)
+**[Download for Codex and Claude](https://github.com/Walter-Richard/flight-map-reel/releases/latest/download/flight-map-reel.zip)**  ·  [Watch the 16-second demo](https://github.com/Walter-Richard/flight-map-reel/releases/latest/download/Flight-Map-Demo.mp4)  ·  [See the example trip](assets/example.json)
 
 <p align="center"><img src=".github/demo.gif" width="288" alt="A white jet flies from Lisbon across Europe, a car reaches the Alps, and a gold trail marks a hike before the jet crosses the Atlantic."></p>
 
-## Make your own with Codex
+## Make your own with Codex or Claude
 
-Install the [skill ZIP](https://github.com/Walter-Richard/flight-map-reel/releases/latest/download/flight-map-reel.zip) in Codex and connect your email or calendar. Select **Flight Map Reel** and say **“Let’s go.”** Or paste this in a new chat.
+Download the [skill ZIP](https://github.com/Walter-Richard/flight-map-reel/releases/latest/download/flight-map-reel.zip) and connect your email or calendar in the app you use. Once **Flight Map Reel** is selected, say **“Let’s go.”**
 
-> $flight-map-reel Let’s go!
+| App | Setup | Start |
+| --- | --- | --- |
+| Codex | Give Codex the ZIP and ask it to install the skill, or unzip it into `~/.codex/skills/`. | `$flight-map-reel Let’s go!` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | Unzip into `~/.claude/skills/` so the file is at `~/.claude/skills/flight-map-reel/SKILL.md`. | `/flight-map-reel Let’s go!` |
+| [Claude chat or Cowork](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | Upload the skill ZIP under Plugins or Customize → Skills and enable it. | `Use Flight Map Reel. Let’s go!` |
 
-Your agent searches connected email and calendars for the past 12 months of travel, checks for changes and cancellations, removes duplicates, and makes both videos. If access is missing or a connection can’t be resolved, it asks for what it needs. You can also supply a flight log or specify a different year. The command-line renderer works from your local JSON and has no inbox access.
+**Which flights?** By default the agent looks for every flight from January 1 through today. Say “last year” or name a past year for the full January–December period. It searches available connected email and calendars, including advance bookings, layovers, return flights and changes. Coverage depends on which records it can access. A pasted itinerary or flight log works too.
 
-For music, attach your own audio file and specify the start time. The example is silent. Rendering happens on the computer running Codex. You need Node.js 22+, npm, a WebGL 2 browser based on Chromium, and FFmpeg with ffprobe and libx264.
+**What if a leg is missing?** The agent checks the records again and asks about all unresolved gaps together before rendering. For example, “You arrived in Paris on May 2 and departed from Brussels on May 6. Did you drive, take a train, fly, or travel another way?” Confirmed ground travel adds no flight miles.
 
-## Run the example without Codex
+**What runs where?** The agent needs access to your travel sources. The renderer itself has no inbox access. Full MP4 export requires Node.js 22+, npm, Chrome or Chromium with WebGL 2, FFmpeg with ffprobe and libx264, and access to install the npm dependencies. A hosted chat can prepare your itinerary even if it lacks those tools. Use local Claude Code or Codex to finish the video in that case. For music, attach your own audio file and specify the start time. The demo is silent.
+
+## Run the example from a terminal
 
 From the unzipped folder, run these commands.
 

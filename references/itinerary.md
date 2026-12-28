@@ -13,7 +13,7 @@ Start with [example.json](../assets/example.json). All route data lives in JSON.
 
 ## Legs
 
-The default `mode` is `flight`. Other modes are `bmw` for a quick white sedan, `car` for an orange SUV, and `hike` for a gold trail. Optional `date` and `airline` strings appear in the CSV. `label` overrides the destination label for this arrival. `seconds` sets a fixed leg duration independent of speed. Keep short flights around 0.8–1 seconds, ground hops around 0.6–0.9 seconds and hikes around 1.2 seconds. Let long flights use automatic timing.
+The default `mode` is `flight`. Other modes are `bmw` for a quick white sedan, `car` for an orange SUV, and `hike` for a gold trail. For confirmed trains, buses, ferries or other transfers use `"mode":"transfer"` and add `"transport":"By train"` or another accurate short caption. This draws a line with no car or jet. Ask about unknown modes first. Optional `date` and `airline` strings appear in the CSV. `label` overrides the destination label for this arrival. `seconds` sets a fixed leg duration independent of speed. Keep short flights around 0.8–1 seconds, ground hops around 0.6–0.9 seconds and hikes around 1.2 seconds. Let long flights use automatic timing.
 
 On ground legs, `via` takes intermediate [latitude, longitude] pairs. These are schematic lines, not turn-by-turn routing. Do not repeat the endpoints in `via`. For an out-and-back hike use two legs with a distinct destination, such as a summit marked `"city": false`. A short local hike may need a label or simplified waypoints to read at globe scale.
 

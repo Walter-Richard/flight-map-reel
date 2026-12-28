@@ -16,15 +16,24 @@ export function prepare(input){
   requireValue(/^[A-Za-z0-9_-]+$/.test(id)&&p&&text(p.name)&&text(p.country)&&/^[A-Z]{2}$/.test(p.code)&&valid([p.lat,p.lon]),'Check name, country, code and coordinates for '+id)
   cities[id]=[p.name,p.lat,p.lon,p.country,p.code]
  }
+ const gaps=[]
+ for(let i=1;i<legs.length;i++){
+  const prev=legs[i-1],next=legs[i]
+  if(prev.to===next.from||!cities[prev.to]||!cities[next.from])continue
+  const stop=(id,date)=>cities[id][0]+(date?' ('+date+')':'')
+  gaps.push('Leg '+(i+1)+': missing connection from '+stop(prev.to,prev.date)+' to '+stop(next.from,next.date))
+ }
+ requireValue(!gaps.length,gaps.join('\n'))
  const tempo=148,intro=4
  let pos=intro,num=0
  const flights=legs.map((leg,i)=>{
   const {from:a,to:b,mode='flight',date='',airline='',via=[],seconds,label=''}=leg
   const tag='Leg '+(i+1)+': '
   requireValue(typeof a==='string'&&typeof b==='string'&&cities[a]&&cities[b],tag+'unknown place '+a+' or '+b)
-  requireValue(!i||legs[i-1].to===a,tag+'missing connection from '+legs[i-1]?.to+' to '+a)
-  requireValue(['flight','car','bmw','hike'].includes(mode),tag+'invalid mode '+mode)
+  requireValue(['flight','car','bmw','hike','transfer'].includes(mode),tag+'invalid mode '+mode)
   requireValue([date,airline,label].every(x=>x===''||text(x)),tag+'check date, airline or label')
+  const transport=mode==='transfer'?leg.transport:''
+  requireValue(mode!=='transfer'||text(transport),tag+'specify transport for the confirmed transfer')
   const road=mode!=='flight',hike=mode==='hike',bmw=mode==='bmw'
   requireValue(Array.isArray(via)&&via.every(p=>Array.isArray(p)&&p.length===2&&valid(p))&&(!via.length||road),tag+'via needs ground waypoints [latitude, longitude]')
   const arc=angle(cities[a],cities[b])
@@ -33,7 +42,7 @@ export function prepare(input){
   const key=JSON.stringify([a,b].sort())
   if(!road){pairs.set(key,(pairs.get(key)||0)+1);counts[b]=(counts[b]||0)+1;num++}
   used.add(a);used.add(b)
-  return {i,a,b,mode,road,hike,bmw,date,airline,label,via,arc,key,seconds,num:road?null:num}
+  return {i,a,b,mode,transport,road,hike,bmw,date,airline,label,via,arc,key,seconds,num:road?null:num}
  })
  const totalAngle=flights.reduce((s,l)=>s+(l.road?0:l.arc),0)
  const totalMiles=airMiles??Math.round(totalAngle*3958.8)

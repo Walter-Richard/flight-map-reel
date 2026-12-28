@@ -28,3 +28,20 @@ test('a new route has no stale stops, counts or timing',()=>{
  assert.equal(r.flights[0].beats*60/r.tempo,2)
  assert.deepEqual(Object.keys(r.cities),['AMS','FCO'])
 })
+test('all breaks appear together with the cities and dates',()=>{
+ const legs=[
+  {from:'LIS',to:'CDG',date:'May 2'},
+  {from:'BRU',to:'FCO',date:'May 6'},
+  {from:'AMS',to:'LIS',date:'May 10'}
+ ]
+ assert.throws(()=>prepare({...example,legs}),/Paris \(May 2\) to Brussels \(May 6\)[\s\S]*Rome \(May 6\) to Amsterdam \(May 10\)/)
+})
+test('a confirmed train connects flights without adding air miles',()=>{
+ const legs=[{from:'LIS',to:'CDG'},{from:'CDG',to:'BRU',mode:'transfer',transport:'By train'},{from:'BRU',to:'FCO'}]
+ const r=prepare({...example,legs})
+ assert.equal(r.flightsTotal,2)
+ assert.equal(r.miles[1],r.miles[2])
+ assert.equal(r.flights[1].transport,'By train')
+ delete legs[1].transport
+ assert.throws(()=>prepare({...example,legs}),/specify transport/)
+})
